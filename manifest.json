@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Auto-Filler",
+  "version": "1.2",
+  "description": "Auto-fill job applications with saved profile details using Gemini AI.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ]
+}
