@@ -1,174 +1,346 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Auto-Filler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-color: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg-color: #f8fafc;
-      --card-bg: #ffffff;
-      --text-color: #0f172a;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
-      --success-color: #059669;
-      --error-color: #dc2626;
-      --info-color: #2563eb;
+      --bg-page: #f5f5f4;
+      --bg-card: #ffffff;
+      --bg-input: #fafaf9;
+      --bg-input-hover: #f5f5f4;
+
+      --border-base: #e7e5e4;
+      --border-input: #d6d3d1;
+      --border-focus: #78716c;
+
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #a8a29e;
+
+      --accent: #292524;
+      --accent-hover: #1c1917;
+
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+
+      --info-bg: #fefce8;
+      --info-border: #fde68a;
+      --info-text: #a16207;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+      --shadow-btn: 0 1px 2px rgba(0,0,0,0.06);
+
+      --transition: 0.15s ease;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     body {
-      width: 340px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      padding: 16px;
+      width: 370px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    /* ── Card ── */
+    .card {
+      margin: 14px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-base);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
     }
 
-    h2 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 14px;
-      color: var(--text-color);
+    /* ── Header ── */
+    .header {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-base);
     }
 
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* ── Labels ── */
     label {
       display: block;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      letter-spacing: -0.1px;
     }
 
-    input[type="password"], textarea, select {
+    /* ── Inputs ── */
+    input[type="password"],
+    textarea,
+    select {
       width: 100%;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
+      padding: 9px 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
       font-size: 13px;
-      font-family: inherit;
-      background-color: #ffffff;
-      color: var(--text-color);
-      transition: border-color 0.2s ease;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
     }
 
-    input[type="password"]:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary-color);
+    input[type="password"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="password"]:hover,
+    textarea:hover,
+    select:hover {
+      background: var(--bg-input-hover);
+    }
+
+    input[type="password"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(120, 113, 108, 0.08);
     }
 
     textarea {
       height: 120px;
       resize: vertical;
+      line-height: 1.55;
     }
 
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: var(--primary-color);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 13px;
+    select {
+      appearance: none;
+      -webkit-appearance: none;
       cursor: pointer;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a29e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 30px;
+    }
+
+    /* ── Field Groups ── */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .fields-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fields-row .field-group {
+      margin-bottom: 0;
+    }
+
+    /* ── Button ── */
+    button#fillBtn {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      box-shadow: var(--shadow-btn);
+      transition: background var(--transition), transform 0.1s ease;
     }
 
-    button:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+    button#fillBtn:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
 
-    button:disabled {
-      opacity: 0.6;
+    button#fillBtn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    button#fillBtn:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    #status {
-      margin-top: 12px;
-      font-size: 12px;
-      text-align: center;
-      min-height: 20px;
-      padding: 6px 8px;
-      border-radius: 4px;
-      word-wrap: break-word;
-    }
-
-    #status.success {
-      background-color: #ecfdf5;
-      color: var(--success-color);
-      border: 1px solid #a7f3d0;
-    }
-
-    #status.error {
-      background-color: #fef2f2;
-      color: var(--error-color);
-      border: 1px solid #fecaca;
-    }
-
-    #status.info {
-      background-color: #eff6ff;
-      color: var(--info-color);
-      border: 1px solid #bfdbfe;
-    }
-
+    /* ── Spinner ── */
     .spinner {
       width: 14px;
       height: 14px;
-      border: 2px solid #ffffff;
-      border-top-color: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      animation: spin 0.7s linear infinite;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+    /* ── Status ── */
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+      min-height: 0;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      word-wrap: break-word;
+      transition: all var(--transition);
+    }
+
+    #status:not(:empty) {
+      padding: 9px 12px;
+    }
+
+    #status.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    #status.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+    }
+
+    #status.info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-base);
+      text-align: center;
+    }
+
+    .footer span {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Scrollbar ── */
+    textarea::-webkit-scrollbar { width: 5px; }
+    textarea::-webkit-scrollbar-track { background: transparent; }
+    textarea::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 10px; }
+    textarea::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>⚡ Job Application Auto-Filler</h2>
 
-    <label for="apiKey">Gemini API Key</label>
-    <input type="password" id="apiKey" placeholder="Paste Gemini API key here...">
+  <div class="card">
 
-    <label for="modelSelect">Gemini Model</label>
-    <select id="modelSelect">
-      <option value="gemini-3.5-flash">Gemini 3.5 Flash (recommended)</option>
-      <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite (fastest)</option>
-      <option value="gemini-3.6-flash">Gemini 3.6 Flash (newest)</option>
-    </select>
+    <div class="header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Form Filler</h1>
+        <p>Auto-fill job applications</p>
+      </div>
+    </div>
 
-    <label for="resumeText">Resume Plain Text</label>
-    <textarea id="resumeText" placeholder="Paste your complete resume text here..."></textarea>
+    <div class="fields-row">
+      <div class="field-group">
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="Paste key…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field-group">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="gemini-3.5-flash">3.5 Flash (recommended)</option>
+          <option value="gemini-3.1-flash-lite">3.1 Flash-Lite (fastest)</option>
+          <option value="gemini-3.6-flash">3.6 Flash (newest)</option>
+        </select>
+      </div>
+    </div>
 
-    <button id="fillBtn">Analyze & Auto-Fill Form</button>
+    <div class="field-group">
+      <label for="resumeText">Resume</label>
+      <textarea id="resumeText" placeholder="Paste your resume text here…" spellcheck="false"></textarea>
+    </div>
+
+    <button id="fillBtn">Analyze &amp; Auto-Fill Form</button>
+
     <div id="status"></div>
+
+    <div class="footer">
+      <span>Form Filler v1.2</span>
+    </div>
+
   </div>
 
   <script src="popup.js"></script>
